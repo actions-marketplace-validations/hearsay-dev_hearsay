@@ -1,8 +1,7 @@
-name: 'hearsay'
-description: >
+name: 'hearsay-factcheck'
+description: >-
   Deterministic fact-checking for AI-agent PR descriptions.
-  Verifies claims like "updated all call sites" against the actual diff.
-  No LLM, offline.
+  Verifies claims against the diff. No LLM, offline.
 branding:
   icon: 'check-circle'
   color: 'red'
