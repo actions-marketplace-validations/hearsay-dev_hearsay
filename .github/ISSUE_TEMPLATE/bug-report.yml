@@ -1,0 +1,35 @@
+name: "\U0001F41B Bug report"
+description: "Crashes, wrong exit codes, broken output — anything that isn't a false positive"
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the full command and output (or JSON).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: hearsay version
+      placeholder: "0.2.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Linux
+        - macOS
+        - Windows
+        - CI (GitHub Actions)
+    validations:
+      required: true

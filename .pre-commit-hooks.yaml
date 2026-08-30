@@ -1,0 +1,21 @@
+# pre-commit integration: https://pre-commit.com
+#
+# hearsay needs PR context (a base ref and a description), so the sensible
+# local flow runs it against a saved description file:
+#
+#   repos:
+#     - repo: https://github.com/hearsay-dev/hearsay
+#       rev: v0.3.0
+#       hooks:
+#         - id: hearsay-gate
+#           args: ["--base", "origin/main", "--desc", "pr-description.md"]
+#
+# then:  pre-commit run hearsay-gate --hook-stage manual
+- id: hearsay-gate
+  name: hearsay gate
+  description: Deterministically fact-check the PR description against the diff
+  entry: hearsay
+  language: python
+  pass_filenames: false
+  stages: [manual]
+  always_run: false

@@ -1,0 +1,62 @@
+name: 'hearsay'
+description: >
+  Deterministic fact-checking for AI-agent PR descriptions.
+  Verifies claims like "updated all call sites" against the actual diff.
+  No LLM, offline.
+branding:
+  icon: 'check-circle'
+  color: 'red'
+inputs:
+  base:
+    description: 'Base ref to diff against'
+    required: false
+    default: 'origin/main'
+  head:
+    description: 'Head ref to audit'
+    required: false
+    default: 'HEAD'
+  pr:
+    description: 'PR number (description is fetched via the gh CLI). Leave empty to skip.'
+    required: false
+    default: ''
+  desc:
+    description: 'Path to a PR description file (alternative to `pr`)'
+    required: false
+    default: ''
+  fail-on:
+    description: 'pants-on-fire | contradicted | unverifiable | none'
+    required: false
+    default: 'contradicted'
+  format:
+    description: 'terminal | markdown | json'
+    required: false
+    default: 'terminal'
+  comment:
+    description: 'Post the markdown report as a PR comment (requires `pr`)'
+    required: false
+    default: 'false'
+runs:
+  using: 'composite'
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - shell: bash
+      run: pip install hearsay-pr
+    - shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        ARGS="--base ${{ inputs.base }} --head ${{ inputs.head }} --fail-on ${{ inputs.fail-on }} --format ${{ inputs.format }}"
+        if [ "${{ inputs.comment }}" = "true" ]; then
+          ARGS="$ARGS --comment"
+        fi
+        if [ -n "${{ inputs.pr }}" ]; then
+          ARGS="$ARGS --pr ${{ inputs.pr }}"
+        elif [ -n "${{ inputs.desc }}" ]; then
+          ARGS="$ARGS --desc ${{ inputs.desc }}"
+        else
+          echo "hearsay: provide either `pr` or `desc` input" >&2
+          exit 3
+        fi
+        hearsay gate $ARGS

@@ -1,0 +1,55 @@
+name: "\U0001F525 False positive"
+description: "hearsay marked a claim 🔥/❌ but the diff actually supports it — release blocker"
+labels: ["false-positive", "release-blocker"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        False fires are the enemy — thank you for reporting one.
+        These issues block releases and get priority over new features.
+  - type: textarea
+    id: claim
+    attributes:
+      label: The claim
+      description: The exact text from the PR description.
+      placeholder: "Updated all call sites for the `greet` → `hello` rename."
+    validations:
+      required: true
+  - type: textarea
+    id: verdict
+    attributes:
+      label: What hearsay said
+      description: The verdict + explanation + evidence lines from the report.
+    validations:
+      required: true
+  - type: textarea
+    id: reality
+    attributes:
+      label: What the diff actually shows
+      description: Why the verdict is wrong. Link to the public PR if possible.
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language(s) in the diff
+      options:
+        - Python
+        - JavaScript / TypeScript
+        - Go
+        - Other / mixed
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: hearsay version
+      placeholder: "0.2.0"
+    validations:
+      required: true
+  - type: checkboxes
+    id: recon
+    attributes:
+      label: Reproduction
+      options:
+        - label: I can reproduce this with `hearsay check` on the same repo/refs

@@ -1,0 +1,27 @@
+name: "\U0001F680 Feature request"
+description: "New claim pattern, checker, language, or integration"
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: claim
+    attributes:
+      label: The claim or capability
+      description: |
+        For claim patterns: paste real PR-description text you've seen.
+        For languages: which language, and what does a definition look like?
+    validations:
+      required: true
+  - type: textarea
+    id: deterministic
+    attributes:
+      label: How could this be checked deterministically?
+      description: |
+        hearsay has no LLM calls. If a claim can only be judged by an LLM,
+        it belongs in the unverifiable collector, not in a checker.
+    validations:
+      required: true
+  - type: checkboxes
+    id: willing
+    attributes:
+      options:
+        - label: I'm willing to contribute this (see CONTRIBUTING.md)
